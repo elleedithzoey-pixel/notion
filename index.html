@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quote</title>
+
+    <style>
+
+        .widget {
+            padding: 5px 5px ;
+            color: #000000;
+            text-align: center;
+                max-width: 95%;
+            margin: auto;
+            font-variant-caps: petite-caps;
+            font-size: 2em;
+
+        }
+
+        div {
+             width: 95%;
+             min-height: 100px;
+
+            background:
+                linear-gradient(to right, black 4px, transparent 4px) 0 0,
+                linear-gradient(to right, black 4px, transparent 4px) 0 100%,
+                linear-gradient(to left, black 4px, transparent 4px) 100% 0,
+                linear-gradient(to left, black 4px, transparent 4px) 100% 100%,
+                linear-gradient(to bottom, black 4px, transparent 4px) 0 0,
+                linear-gradient(to bottom, black 4px, transparent 4px) 100% 0,
+                linear-gradient(to top, black 4px, transparent 4px) 0 100%,
+                linear-gradient(to top, black 4px, transparent 4px) 100% 100%;
+
+            background-repeat: no-repeat;
+            background-size: 20px 20px;
+}
+
+     
+    </style>
+</head>
+<body>
+
+    <div class="widget" id="widget"></div>
+
+
+<script>
+
+quotes=[
+"Studying doesn’t suck as much as failing.",
+"I am in competition with no one. I have no desire to play the game of being better than anyone. I am simply trying to be better than the person I was yesterday.",
+"Don’t wish for it, work for it.",
+"Success is a decision.",
+"Don't dream for succes, work for success.",
+"Keep going. All this hard work will be worth it in the end.",
+"A negative mind will never give you a positive life.",
+"Education is power.",
+"The cost of procrastination is the life you could’ve lived.",
+"Do it for your future self.",
+"'She's so lucky' no, she worked so hard",
+"The pain of discipline or the pain of regret.",
+"Study. you still have a chance.",
+"Stick to the plan, not to the mood.",
+"I can’t cry about having a lot on my plate when my goal was to eat.",
+"Nothing is scarier than avoiding your full potential.",
+"'It's gonna take 3 years.' Do it or don’t, the time will pass anyway.",
+"Nobody is coming to save you. get up.",
+"You have two options: study now or regret later.",
+"If you fail, congratulations, most people don't even try.",
+"Bye i have to study so i can be better than everyone i hate.",
+"It’s not hard, it’s just new.",
+"The little progress you’ve made today still matters.",
+"Push yourself, because no one else is going to do it for you.",
+"I didn’t wake up to be fucking average.",
+"Your next move matters more than your last mistake.",
+"Remember the 12-year old you who couldn’t wait to go to high school? make her proud.",
+"Exceed everyone's expectations.",
+"It's supposed to be hard. If it were easy, everyone would do it.",
+"Don’t worry if you’re not where you want to be yet. Great things take time. ",
+"A goal without a plan is just a wish.",
+"Ambitions without action turns into anxiety.",
+];
+
+const INTERVAL = 86400000;
+
+function dispalyQuote(){
+
+    document.getElementById('widget').innerHTML =quotes[0];
+    quotes.forEach((quote, i) => {
+        setTimeout(() => {
+            document.getElementById('widget').innerHTML =quote;
+        }, i * INTERVAL);  
+    });
+    }
+
+    function dispalyWidget() {
+        dispalyQuote();
+        setTimeout(dispalyWidget, quotes.length*INTERVAL);
+    }
+    dispalyWidget()
+
+</script>
+
+</body>
+</html>
